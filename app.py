@@ -8,8 +8,18 @@ from email.message import EmailMessage
 
 load_dotenv()  # .env dosyasını yükle
 
+# Required settings: fail at startup with a clear message instead of running with an
+# insecure fallback secret or crashing later on the first request.
+REQUIRED_ENV_VARS = ["SECRET_KEY", "DB_URL", "ADMIN_EMAIL", "ADMIN_PASSWORD"]
+missing = [name for name in REQUIRED_ENV_VARS if not os.getenv(name)]
+if missing:
+    raise RuntimeError(
+        "Missing required environment variables: " + ", ".join(missing)
+        + ". Copy .env.example to .env and fill them in."
+    )
+
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY", "varsayilan_gizli_anahtar")  # .env'den al, yoksa yedek
+app.secret_key = os.environ["SECRET_KEY"]
 
 # Veritabanı bağlantısı
 def get_connection():
