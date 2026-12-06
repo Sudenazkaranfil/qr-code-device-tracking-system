@@ -53,14 +53,6 @@ Database tables (see [`schema.sql`](schema.sql)):
 | `devices` | device id (the number in the QR code) and name |
 | `device_tracking` | one row per usage session; `usage_end IS NULL` means the device is in use |
 
-## Screenshots
-
-| Device page (after scanning) | Confirmation |
-|---|---|
-| ![Device page](docs/screenshots/device_entry.png) | ![Thanks](docs/screenshots/thanks.png) |
-| **Admin login** | **Admin panel** |
-| ![Admin login](docs/screenshots/admin_login.png) | ![Admin panel](docs/screenshots/admin_panel.png) |
-
 ## Setup (local)
 
 Requirements: Python 3.10+ and PostgreSQL.
