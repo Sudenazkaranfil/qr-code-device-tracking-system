@@ -1,16 +1,35 @@
-import qrcode, os
+"""Generate one QR code per device. Each QR code opens /cihaz/<device_id> on the deployed app.
 
-base_url = "https://kuyam-cihaz-takip.onrender.com/cihaz"
-os.makedirs("qr_codes", exist_ok=True)
+Usage:
+    python generate_qr.py                                   # 58 devices, default URL
+    python generate_qr.py --base-url https://your-app.onrender.com/cihaz --count 10
+"""
+import argparse
+import os
 
-# Cihazlar (id) listesi
-devices = [{"id": i} for i in range(1, 59)]
+import qrcode
+from dotenv import load_dotenv
 
-# QR kodlarını oluşturma
-for device in devices:
-    url = f"{base_url}/{device['id']}"  # Her cihaz için URL
-    qr = qrcode.make(url)
-    qr_filename = f"qr_codes/{device['id']}.png"  # QR dosya ismi sadece device_id olacak
-    qr.save(qr_filename)
+load_dotenv()
 
-print("Tüm QR'ler oluşturuldu.")
+DEFAULT_BASE_URL = "https://kuyam-cihaz-takip.onrender.com/cihaz"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate device QR codes.")
+    parser.add_argument("--base-url", default=os.getenv("QR_BASE_URL", DEFAULT_BASE_URL),
+                        help="URL prefix of the device page (default: QR_BASE_URL or the KUYAM deployment)")
+    parser.add_argument("--count", type=int, default=58, help="Number of devices, ids 1..N (default: 58)")
+    parser.add_argument("--out", default="qr_codes", help="Output folder (default: qr_codes)")
+    args = parser.parse_args()
+
+    os.makedirs(args.out, exist_ok=True)
+    for device_id in range(1, args.count + 1):
+        url = f"{args.base_url.rstrip('/')}/{device_id}"
+        qrcode.make(url).save(os.path.join(args.out, f"{device_id}.png"))  # file name = device id
+
+    print(f"Generated {args.count} QR codes in {args.out}/ (e.g. {args.base_url.rstrip('/')}/1)")
+
+
+if __name__ == "__main__":
+    main()
