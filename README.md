@@ -6,7 +6,7 @@ start or end of their usage session. Lab admins see the full usage history in a 
 panel and get an e-mail on every check-in / check-out.
 
 > **Project context:** Built in Feb–May 2025 for the **KUYAM Research Laboratory, Kütahya Health
-> Sciences University**, and deployed on Render.
+> Sciences University**, and deployed on Render while in use. The deployment is no longer live.
 
 ## Why
 
@@ -128,7 +128,7 @@ sistem de kullanım başlangıcını veya bitişini kaydeder. Yöneticiler tüm 
 panelde görür ve her giriş/çıkışta e-posta bildirimi alır.
 
 **Proje bağlamı:** Şubat–Mayıs 2025 arasında **Kütahya Sağlık Bilimleri Üniversitesi KUYAM Araştırma
-Laboratuvarı** için geliştirildi ve Render üzerinde yayınlandı.
+Laboratuvarı** için geliştirildi ve proje süresince Render üzerinde yayınlandı (şu an yayında değil).
 
 **Özellikler:** QR kod ile cihaz girişi/çıkışı; aynı kullanıcı tekrar okutursa çıkış, farklı kullanıcı
 okutursa önceki oturumun kapatılıp yeni girişin kaydedilmesi; sadece kayıtlı kullanıcıların kabulü;
