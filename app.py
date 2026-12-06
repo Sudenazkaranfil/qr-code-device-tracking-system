@@ -169,5 +169,8 @@ def ping():
     return "OK", 200
 
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", 5001))  # Render'da port dinamik olabilir
-    app.run(debug=True, port=port, host="0.0.0.0")
+    # Local development server only; in production (Render) the app runs under gunicorn.
+    port = int(os.getenv("PORT", 5001))
+    debug = os.getenv("FLASK_DEBUG", "0").lower() in ("1", "true", "yes")
+    host = os.getenv("HOST", "127.0.0.1")
+    app.run(debug=debug, port=port, host=host)
