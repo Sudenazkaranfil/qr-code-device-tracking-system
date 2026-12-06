@@ -30,7 +30,9 @@ app.secret_key = os.environ["SECRET_KEY"]
 
 # Veritabanı bağlantısı
 def get_connection():
-    return psycopg2.connect(os.getenv("DB_URL"), sslmode="require")
+    # Render's managed PostgreSQL requires SSL; a local PostgreSQL usually doesn't support it,
+    # so DB_SSLMODE can be set to "disable" for local development.
+    return psycopg2.connect(os.getenv("DB_URL"), sslmode=os.getenv("DB_SSLMODE", "require"))
 
 # Ana sayfa: Admin giriş formu
 @app.route("/")
