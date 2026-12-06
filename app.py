@@ -3,6 +3,7 @@ import psycopg2
 from datetime import datetime
 import os
 from dotenv import load_dotenv
+import logging
 import smtplib
 from email.message import EmailMessage
 
@@ -17,6 +18,12 @@ if missing:
         "Missing required environment variables: " + ", ".join(missing)
         + ". Copy .env.example to .env and fill them in."
     )
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
+logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"]
@@ -66,7 +73,6 @@ def admin_logout():
     return redirect(url_for("home"))
 
 def send_admin_email(email, device_name):
-    print("💬 EMAIL_PORT:", os.getenv("EMAIL_PORT"))
     admin_email = os.getenv("ADMIN_EMAIL")
     from_email = os.getenv("EMAIL_ADDRESS")
     password = os.getenv("EMAIL_PASSWORD")
@@ -85,9 +91,9 @@ def send_admin_email(email, device_name):
             server.starttls()
             server.login(from_email, password)
             server.send_message(msg)
-        print("📨 Admin'e e-posta gönderildi.")
-    except Exception as e:
-        print(f"❌ E-posta gönderilemedi: {e}")
+        logger.info("Notification e-mail sent to admin (device: %s)", device_name)
+    except Exception:
+        logger.exception("Could not send notification e-mail")
 
 @app.route("/cihaz/<int:device_id>", methods=["GET", "POST"])
 def device_entry(device_id):
