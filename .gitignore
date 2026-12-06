@@ -1,3 +1,11 @@
+# Secrets
 .env
+
+# Python
 __pycache__/
 *.pyc
+.venv/
+venv/
+
+# Generated QR code images (python generate_qr.py)
+qr_codes/
